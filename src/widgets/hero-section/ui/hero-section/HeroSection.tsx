@@ -15,7 +15,7 @@ export const HeroSection = ({ theme, title, eyebrow }: Props) => {
           <span className={styles.eyebrow}>{eyebrow.top}</span>
         </span>
         <span className={styles.title_line}>
-          <span className={styles.title_span}>{title.top}</span>
+          <span className={styles.title_span}>{title.bottom}</span>
           <span className={styles.eyebrow}>{eyebrow.bottom}</span>
         </span>
       </h1>
