@@ -1,16 +1,29 @@
 @use "@/shared/styles/variables.scss" as *;
 @use "@/shared/styles/mixins.scss" as *;
 
-.hero_section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 50rem;
+.desktop_hero_section {
+  display: none;
 
-  &[data-theme="dark"] {
-    background-color: $color-bg-dark;
+  @include media("desktop") {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50rem;
 
-    color: $color-text-inverse;
+    &[data-theme="dark"] {
+      background-color: $color-bg-dark;
+
+      color: $color-text-inverse;
+
+      .title_line {
+
+        .description {
+          font-weight: 350;
+          text-decoration: underline;
+          text-underline-offset: 0.25rem;
+        }
+      }
+    }
   }
 
   .title {
@@ -29,13 +42,15 @@
 
     .title_line {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 3rem;
+      gap: 1rem;
 
       @include hero-title-typography;
 
       @include media("desktop") {
-        
+        flex-direction: row;
+        gap: 3rem;
       }
 
       .title_span {
@@ -44,7 +59,7 @@
 
       &:nth-child(1) {
         
-        .eyebrow {
+        .description {
           order: -1;
 
           @include media("desktop") {
@@ -59,7 +74,7 @@
           align-self: end;
         }
 
-        .eyebrow {
+        .description {
 
           @include media("desktop") {
             order: -1;
@@ -67,11 +82,10 @@
         }
       }
 
-      .eyebrow {
-        
-        font-family: $font-family-pretendard;
-
-        @include hero-eyebrow-typography;
+      .description {
+        font-size:$font-size-sm;
+        font-weight: 500;
+        line-height: 1.7;
       }
     }
   }

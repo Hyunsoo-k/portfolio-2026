@@ -1,0 +1,93 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.mobile_hero_section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 35rem;
+
+  @include media("tablet") {
+    min-height: 40rem;
+  }
+
+  @include media("desktop") {
+    display: none;
+  }
+
+  &[data-theme="dark"] {
+    background-color: $color-bg-dark;
+
+    color: $color-text-inverse;
+  }
+
+  &.align_start {
+    text-align: start;
+
+    .text_container {
+
+      .description {
+        line-height: 1.7;
+
+        &:nth-of-type(1) {
+          margin-top: 2rem;
+        }
+
+        &:nth-of-type(2) {
+          margin-top: 1rem;
+        }
+      }
+    }
+  }
+
+  &.align_center {
+    text-align: center;
+
+    .text_container {
+
+      .description {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.3rem;
+
+        &:nth-of-type(1) {
+          grid-row: 1 / 2;
+          margin-bottom: 1.5rem;
+        }
+
+        &:nth-of-type(2) {
+          grid-row: 3 / 4;
+          margin-top: 1.5rem;
+        }
+      }
+    }
+  }
+
+  .text_container {
+    display: grid;
+
+    @include container("xl");
+
+    @include media("tablet") {
+      @include container("md");
+    }
+
+    .title {
+      display: flex;
+      flex-direction: column;
+
+      font-family: $font-family-serif;
+      font-size: $font-size-4xl;
+      font-weight: 400;
+
+      @include media("tablet") {
+        font-size: $font-size-6xl;
+      }
+    }
+
+    .description {
+      font-size: $font-size-xs;
+      font-weight: 400;
+    }
+  }
+}

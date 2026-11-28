@@ -1,0 +1,38 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.message_card {
+  position: absolute;
+  top: 10rem;
+
+  width: 100%;
+  padding-block: 5rem 2rem;
+
+  background-color: $color-bg-primary;
+
+  @include media("desktop") {
+    top: 10rem;
+    left: 50%;
+
+    width: 70%;
+    padding-block: 5rem 1rem;
+
+    transform: translateX(-50%);
+  }
+
+  .inner {
+    width: 90%;
+    margin-inline: auto;
+
+    @include media("desktop") {
+      width: 70%;
+    }
+
+    .title {
+      margin-bottom: 4rem;
+
+      font-size: $font-size-xl;
+      font-weight: 400;
+    }
+  }
+}

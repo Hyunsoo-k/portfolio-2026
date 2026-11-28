@@ -1,0 +1,27 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.message_section {
+  position: relative;
+
+  &::before {
+    content: "";
+
+    display: block;
+    height: 27rem;
+
+    background-image: url("../../assets/wallpaper.png");
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  &::after {
+    content: "";
+
+    display: block;
+    height: 33rem;
+
+    background-color: $color-bg-dark;
+  }
+}
