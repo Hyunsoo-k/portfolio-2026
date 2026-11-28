@@ -34,6 +34,8 @@ button {
 
   font-size: inherit;
   color: inherit;
+
+  cursor: pointer;
 }
 
 p, h1, h2, h3, h4, h5, h6 {
@@ -42,4 +44,12 @@ p, h1, h2, h3, h4, h5, h6 {
 
 figure {
   margin: 0;
+}
+
+input {
+  padding: 0;
+  outline: none;
+
+  font-size: inherit;
+  color: inherit;
 }
