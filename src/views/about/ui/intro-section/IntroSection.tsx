@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
 import intro1Img from "@/views/about/assets/intro1.jpg";
-import intro2Img from "@/views/about/assets/intro2.jpg";
 
 import styles from "./IntroSection.module.scss";
 
