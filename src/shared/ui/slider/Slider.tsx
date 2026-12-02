@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { PointerEvent, ReactNode } from "react";
@@ -12,38 +11,42 @@ type Props = {
 
 export const Slider = ({ items }: Props) => {
   const sliderRef = useRef<HTMLUListElement>(null);
-  const dragRef = useRef({
+
+  const dragStateRef = useRef({
     isDragging: false,
     startX: 0,
-    scrollLeft: 0,
+    startScrollLeft: 0,
   });
 
   const handlePointerDown = (e: PointerEvent<HTMLUListElement>) => {
-    if (!sliderRef.current) {
+    const slider = sliderRef.current;
+
+    if (!slider) {
       return;
     }
 
     e.preventDefault();
 
-    dragRef.current.isDragging = true;
-    dragRef.current.startX = e.clientX;
-    dragRef.current.scrollLeft = sliderRef.current.scrollLeft;
+    dragStateRef.current.isDragging = true;
+    dragStateRef.current.startX = e.clientX;
+    dragStateRef.current.startScrollLeft = slider.scrollLeft;
 
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: PointerEvent<HTMLUListElement>) => {
-    if (!dragRef.current.isDragging || !sliderRef.current) {
+    const slider = sliderRef.current;
+
+    if (!dragStateRef.current.isDragging || !slider) {
       return;
     }
 
-    const walk = e.clientX - dragRef.current.startX;
-
-    sliderRef.current.scrollLeft = dragRef.current.scrollLeft - walk;
+    const distance = e.clientX - dragStateRef.current.startX;
+    slider.scrollLeft = dragStateRef.current.startScrollLeft - distance;
   };
 
   const handlePointerUp = () => {
-    dragRef.current.isDragging = false;
+    dragStateRef.current.isDragging = false;
   };
 
   return (
