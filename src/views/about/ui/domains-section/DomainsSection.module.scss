@@ -1,0 +1,143 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.domains_section {
+  padding-block: 5rem;
+
+  @include media("desktop") {
+    padding-block: 8rem;
+  }
+
+  .title {
+    font-family: $font-family-serif;
+    font-size: $font-size-2xl;
+    font-weight: 400;
+
+    @include container("xl");
+
+    @include media("desktop") {
+      font-size: $font-size-5xl;
+
+      @include container("md");
+    }
+  }
+
+  .content {
+    margin-top: 5rem;
+
+    @include container("xl");
+
+    @include media("desktop") {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .figure {
+      display: none;
+
+      @include media("desktop") {
+        display: block;
+        align-self: end;
+        width: 20%;
+      }
+
+      .img {
+        width: 100%;
+      }
+
+      .caption {
+        margin-top: 0.5rem;
+
+        font-weight: 500;
+      }
+    }
+
+    .domain_grid {
+      counter-reset: workflow;
+      
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+
+      @include media("tablet") {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 75%;
+        gap: 3rem;
+        margin-left: auto;
+      }
+
+      .domain_item {
+        counter-increment: workflow;
+
+        .domain {
+
+          .category {
+            display: flex;
+            align-items: center;
+
+            font-size: $font-size-lg;
+            font-weight: 400;
+
+            @include media("desktop") {
+              font-size: $font-size-2xl;
+            }
+
+            &::before {
+              content: counter(workflow, upper-alpha);
+              
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              width: 1.3rem;
+              aspect-ratio: 1 / 1;
+              margin-right: 0.5rem;
+              
+              border-radius: 50%;
+              background-color: $color-bg-dark;
+
+              font-size: $font-size-xs;
+              font-weight: 400;
+              color: $color-text-inverse;
+
+              @include media("desktop") {
+                width: 2rem;
+                
+                font-size: $font-size-lg;
+              }
+            }
+
+            &::after {
+              content: "";
+
+              display: block;
+              flex-grow: 1;
+              align-self: end;
+              margin: 0 0 0.5rem 0.5rem;
+
+              border-bottom: 2px solid $color-border-primary;
+            }
+          }
+
+          .skill_list {
+            list-style-type: disc;
+            margin-top: 1.5rem;
+
+            .skill_item {
+              width: fit-content;
+              margin: 0.8rem 0 0 auto;
+
+              .skill {
+                font-weight: 450;
+
+                @include media("desktop") {
+                  font-size: $font-size-lg;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
