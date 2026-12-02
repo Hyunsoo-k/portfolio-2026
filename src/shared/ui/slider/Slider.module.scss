@@ -9,12 +9,12 @@
 
     display: flex;
     gap: 1.5rem;
-    padding: 0 5%;
+    padding-inline: 5%;
 
     @include hide-scrollbar;
 
     @include media("desktop") {
-      gap: 2rem;
+      gap: 4em;
       padding: 0 10%;
     }
 

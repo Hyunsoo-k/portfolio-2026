@@ -1,21 +1,29 @@
 /* eslint-disable @next/next/no-img-element */
 
+"use client";
+
+import { usePathname } from 'next/navigation';
+
 import { UnderlineLink } from '@/shared/ui/underline-link/UnderlineLink';
 
-import wallImg from "../../assets/wall.png";
+import wallImg from "../assets/wall.png";
 
 import styles from "./ContactCard.module.scss";
 
 export const ContactCard = () => {
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
+
   return (
-    <div className={styles.contact_card}>
+    <div className={
+      `${styles.contact_card} ${isContactPage ? styles.contact_page : ""}`}
+    >
       <div className={styles.text_grid}>
         <h4 className={styles.title}>
           Get in touch.
         </h4>
         <p className={styles.desc}>
-          Let&apos;s start a<br />
-          project together.
+          Let&apos;s start a project together.
         </p>
         <div className={styles.link_wrapper}>
           <UnderlineLink text="Contact." url="/contact" />

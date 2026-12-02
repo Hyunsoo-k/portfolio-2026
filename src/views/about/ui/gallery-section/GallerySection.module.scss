@@ -1,0 +1,85 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.gallery_section {
+  padding-block: 5rem;
+
+  @include media("desktop") {
+    padding-block: 8rem;
+  }
+  
+  .title {
+    font-family: $font-family-serif;
+    font-size: $font-size-2xl;
+    font-weight: 400;
+
+    @include container("xl");
+
+    @include media("desktop") {
+      font-size: $font-size-5xl;
+
+      @include container("md");
+    }
+  }
+
+  .slider {
+    overflow-x: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-inline: 5%;
+
+    scrollbar-width: none;
+    user-select: none;
+    cursor: grab;
+
+    @include media("desktop") {
+      gap: 6rem;
+      padding-inline: 15% 5%;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slider_item {
+      flex-shrink: 0;
+
+      &:nth-child(odd) {
+        width: 70%;
+        aspect-ratio: 1 / 1.4;
+
+        @include media("tablet") {
+          width: 50%;
+        }
+
+        @include media("desktop") {
+          width: 27%;
+        }
+      }
+
+      &:nth-child(even) {
+        width: 100%;
+        aspect-ratio: 1 / 0.65;
+
+        @include media("tablet") {
+          width: 85%;
+        }
+
+        @include media("desktop") {
+          width: 45%;
+        }
+      }
+
+      .img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        pointer-events: none;
+      }
+    }
+  }
+}
