@@ -13,9 +13,13 @@
   @include container("xl");
 
   @include media("desktop") {
-    top: 15rem;
+    top: 12rem;
 
     @include container("md");
+  }
+
+  &.contact_page {
+    display: none;
   }
 
   .text_grid {
@@ -59,7 +63,7 @@
       @include media("desktop") {
         grid-area: 1 / 1 / 2 / 2;
 
-        font-size: $font-size-4xl;
+        font-size: $font-size-3xl;
       }
     }
 
@@ -72,7 +76,8 @@
 
       @include media("desktop") {
         font-size: $font-size-md;
-        font-weight: 350;
+        font-weight: 450;
+        line-height: 1.5;
       }
     }
 

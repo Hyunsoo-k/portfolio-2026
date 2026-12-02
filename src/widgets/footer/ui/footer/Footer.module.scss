@@ -2,15 +2,51 @@
 @use "@/shared/styles/mixins.scss" as *;
 
 .footer {
-  padding: 6rem 0 1rem;
-
+  position: relative;
+  
   background-color: $color-bg-muted;
-
+  
   @include media("desktop") {
     padding-bottom: 2rem
   }
 
+  &.contact_page {
+
+    .muted_bg {
+      display: none;
+    }
+
+    .dark_bg {
+      display: none;
+    }
+  }
+
+  .muted_bg {
+    height: 20rem;
+
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    background-color: $color-bg-muted;
+
+    @include media("desktop") {
+      height: 27rem;
+    }
+  }
+
+  .dark_bg {
+    height: 22rem;
+
+    background-color: $color-bg-dark;
+
+    @include media("desktop") {
+      height: 45rem;
+    }
+  }
+
   .inner {
+    padding-top: 6rem;
 
     @include container("xl");
 
@@ -47,8 +83,8 @@
     .bottom {
       display: flex;
       justify-content: space-between;
-      margin-top: 2rem;
-      padding-top: 2rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
       
       border-top: 1px solid $color-border-muted;
     }
@@ -64,6 +100,11 @@
         @include media("desktop") {
           font-size: $font-size-md;
         }
+      }
+
+      .external_link_list {
+        display: flex;
+        gap: 0.5rem;
       }
     }
   }
