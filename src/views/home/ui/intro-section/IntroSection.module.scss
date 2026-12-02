@@ -1,0 +1,12 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.intro_section {
+  padding-block: 5rem;
+  
+  background-color: $color-bg-dark;
+
+  @include media("desktop") {
+    padding-block: 8rem;
+  }
+}
