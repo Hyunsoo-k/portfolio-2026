@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
-import introImg from "@/views/about/assets/intro.jpg";
+import intro1Img from "@/views/about/assets/intro1.jpg";
+import intro2Img from "@/views/about/assets/intro2.jpg";
 
 import styles from "./IntroSection.module.scss";
 
@@ -8,11 +9,15 @@ export const IntroSection = () => {
   return (
     <section data-theme="dark" className={styles.intro_section}>
       <div className={styles.inner}>
+        <figure className={styles.figure}>
+          <img src={intro1Img.src} alt="" className={styles.main_img} />
+          <figcaption className={styles.caption}>Feb.5.2026</figcaption>
+        </figure>
         <p className={styles.description}>
-          I&apos;m a curious developer exploring ideas beyond boundaries, combining creativity and computer science to solve problems and create meaningful experiences.
+          I am currently a second-year student majoring in Computer Science
+          at the Korea National Open University.<br /><br />
+          I combine computer science knowledge and experience to solve problems, create better products, create meaningful experiences.
         </p>
-        <img src={introImg.src} alt="" className={styles.img} />
-        <span className={styles.caption}>Feb.5.2026</span>
       </div>
     </section>
   );
