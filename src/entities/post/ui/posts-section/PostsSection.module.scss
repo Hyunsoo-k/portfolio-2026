@@ -1,0 +1,54 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.posts_section {
+  padding-block: 5rem;
+
+  @include media("desktop") {
+    padding-block: 8rem;
+  }
+  
+  .title {
+    font-family: $font-family-serif;
+    font-size: $font-size-2xl;
+    font-weight: 400;
+
+    @include container("xl");
+
+    @include media("desktop") {
+      font-size: $font-size-5xl;
+
+      @include container("md");
+    }
+  }
+  
+  .slider {
+    overflow: hidden;
+
+    margin-top: 4rem;
+
+    .track {
+      overflow-x: scroll;
+
+      display: flex;
+      gap: 1.5rem;
+      padding-inline: 5%;
+
+      @include hide-scrollbar;
+
+      @include media("desktop") {
+        gap: 3em;
+        padding-inline: 15% 5%;
+      }
+
+      .track_item {
+        flex-shrink: 0;
+        width: 30%;
+
+        @include media("desktop") {
+          width: 18%;
+        }
+      }
+    }
+  }
+}

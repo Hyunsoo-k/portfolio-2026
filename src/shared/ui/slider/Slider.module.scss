@@ -4,6 +4,8 @@
 .slider {
   overflow: hidden;
 
+  margin-top: 4rem;
+
   .track {
     overflow-x: scroll;
 
@@ -14,16 +16,16 @@
     @include hide-scrollbar;
 
     @include media("desktop") {
-      gap: 4em;
-      padding: 0 10%;
+      gap: 3em;
+      padding-inline: 15% 5%;
     }
 
     .track_item {
       flex-shrink: 0;
-      width: 40%;
+      width: 30%;
 
       @include media("desktop") {
-        width: 23%;
+        width: 18%;
       }
     }
   }
