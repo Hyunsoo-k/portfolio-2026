@@ -4,8 +4,8 @@
 
 import { UnderlineLink } from '@/shared/ui/underline-link/UnderlineLink';
 
-import serverImg from "../../assets/server.png";
-import labtopImg from "../../assets/labtop.png";
+import about1Img from "../../assets/about1.png";
+import about2Img from "../../assets/about2.png";
 
 import styles from "./AboutSection.module.scss";
 
@@ -27,11 +27,11 @@ export const AboutSection = () => {
         </div>
         <div className={styles.figure_container}>
           <figure className={styles.figure}>
-            <img src={serverImg.src} alt="" className={styles.img} />
+            <img src={about1Img.src} alt="" className={styles.img} />
             <figcaption className={styles.caption}>develop api server</figcaption>
           </figure>
           <figure className={styles.figure}>
-            <img src={labtopImg.src} alt="" className={styles.img} />
+            <img src={about2Img.src} alt="" className={styles.img} />
             <figcaption className={styles.caption}>develop client</figcaption>
           </figure>
         </div>

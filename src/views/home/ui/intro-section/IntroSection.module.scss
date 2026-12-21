@@ -1,0 +1,262 @@
+@use "@/shared/styles/variables.scss" as *;
+@use "@/shared/styles/mixins.scss" as *;
+
+.intro_section {
+
+  .inner_top {
+    background-color: $color-bg-muted;
+
+    .container {
+      padding-top: 5rem;
+    
+      @include container("xl");
+
+      @include media("desktop") {
+        display: grid;
+        grid-template-columns: repeat(18, 1fr);
+        padding-block: 8rem;
+      }
+
+      .top_left {
+
+        @include media("desktop") {
+          grid-column: 3 / 10;
+        }
+
+        @include media("wide") {
+
+        }
+
+        .title {
+          font-size: $font-size-xl;
+          font-weight: 350;
+          line-height: 1.3;
+
+          @include media("desktop") {
+            font-size: $font-size-2xl ;
+            font-weight: 400;
+            line-height: 1.4;
+          }
+
+          @include media("wide") {
+            font-size: $font-size-3xl;
+          }
+
+          br {
+
+            &:nth-child(2) {
+
+              @include media("tablet") {
+                display: none;
+              }
+
+              @include media("desktop") {
+                display: block;
+              }
+            }
+          }
+        }
+
+        .text {
+          margin-top: 2rem;
+
+          line-height: 1.5;
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 2px;
+
+          @include media("wide") {
+            margin-top: 5rem;
+
+            font-size: $font-size-lg;
+          }
+        }
+      }
+
+      .bottom_right {
+        margin-top: 4rem;
+
+        @include media("tablet") {
+          width: 70%;
+          margin: 6rem 0 0 auto;
+        }
+        
+        @include media("desktop") {
+          grid-column: 13 / 18;
+          display: grid;
+          grid-template: repeat(2, auto) / repeat(5, 1fr);
+          width: 100%;
+          margin: 0 0 -40% 0;
+          padding-top: 2rem;
+        }
+
+        @include media("wide") {
+          grid-column: 13 / 18;
+        }
+
+        .text {
+          font-size: $font-size-sm;
+          font-weight: 350;
+          line-height: 1.4;
+
+          @include media("tablet") {
+            grid-area: 1 / 2 / 2 / 5;
+            font-size: $font-size-xs;
+          }
+
+          &::after {
+            content: "";
+
+            display: block;
+            width: 3rem;
+            height: 1px;
+            margin-block: 4rem 3rem;
+
+            background-color: $color-bg-dark;
+
+            @include media("tablet") {
+              margin-block: 4.5rem 2rem;
+            }
+
+            @include media("desktop") {
+              margin-block: 5rem 4rem;
+            }
+          }
+        }
+
+        .img {
+          width: 100%;
+          margin-bottom: -3rem;
+
+          @include media("desktop") {
+            grid-area: 2 / 1 / 3 / 5;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 0.7;
+            object-fit: cover;
+          }
+
+          @include media("wide") {
+            grid-area: 2 / 1 / 3 / 6;
+          }
+        }
+      }
+    }
+  }
+
+  .inner_bottom {
+    margin-top: 6rem;
+
+    @include media("tablet") {
+      margin-top: 8rem;
+    }
+
+    @include media("desktop") {
+      margin-top: 0;
+    }
+
+    .container {
+      background-color: $color-bg-primary;
+      
+      @include container("xl");
+
+      @include media("tablet") {
+        display: flex;
+        justify-content: space-between;
+        gap: 8%;
+        margin-top: 5rem;
+      }
+
+      @include media("desktop") {
+        margin-top: 0;
+      }
+
+      .top_left {
+
+        @include media("tablet") {
+          flex-shrink: 0;
+          width: 50%;
+          padding-bottom: 5rem;
+        }
+
+        @include media("desktop") {
+          padding-bottom: 15rem;
+        }
+
+        @include media("wide") {
+          padding-bottom: 18rem;
+        }
+
+        .img {
+          display: none;
+
+          @include media("tablet") {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1.3;
+            object-fit: cover;
+            margin: 0 0 0 -5vw;
+          }
+
+          @include media("desktop") {
+            aspect-ratio: 1 / 0.7;
+            margin-top: -4rem;
+          }
+        }
+      }
+
+      .bottom_right {
+        margin: auto 0 -2rem 0;
+
+        @include media("desktop") {
+          margin: auto 0 -4rem 0;
+        }
+
+        .eyebrow {
+          font-weight: 500;
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 2px;
+
+          @include media("wide") {
+            font-size: $font-size-lg;
+          }
+        }
+
+        .text {
+          margin-top: 2rem;
+
+          line-height: 1.5;
+
+          @include media("tablet") {
+            margin-bottom: 5rem;
+          }
+
+          @include media("wide") {
+            width: 80%;
+
+            font-size:  $font-size-xl;
+          }
+        }
+
+        .img {
+          display: block;
+          width: 50%;
+          margin: 3rem 10% 0 auto;
+
+          @include media("tablet") {
+            display: block;
+            width: 75%;
+            aspect-ratio: 1 / 0.65;
+            object-fit: cover;
+            margin: auto auto 0 -10%;
+          }
+
+          @include media("wide") {
+            width: 60%;
+          }
+        }
+      }
+    }
+  }
+}

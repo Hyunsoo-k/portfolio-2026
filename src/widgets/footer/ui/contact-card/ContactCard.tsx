@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 
 import { UnderlineLink } from '@/shared/ui/underline-link/UnderlineLink';
 
-import wallImg from "../assets/wall.png";
+import contactCardImg from "../assets/contact-card.jpg"
 
 import styles from "./ContactCard.module.scss";
 
@@ -29,7 +29,7 @@ export const ContactCard = () => {
           <UnderlineLink text="Contact." url="/contact" />
         </div>
       </div>
-      <img src={wallImg.src} alt="" className={styles.img} />
+      <img src={contactCardImg.src} alt="" className={styles.img} />
     </div>
   );
 };

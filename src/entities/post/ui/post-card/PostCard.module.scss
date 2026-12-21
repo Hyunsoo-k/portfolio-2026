@@ -10,6 +10,10 @@
   .info {
     margin-top: 0.5rem;
 
+    @include media("desktop") {
+      margin-top: 1.5rem;
+    }
+
     .title {
       font-size: $font-size-lg;
       font-weight: 400;
@@ -18,8 +22,6 @@
       @include line-clamp(2);
 
       @include media("desktop") {
-        margin-top: 1rem;
-
         font-size: $font-size-xl;
       }
     }
@@ -31,7 +33,7 @@
       font-weight: 350;
       color: $color-text-muted;
 
-      @include line-clamp(2);
+      @include line-clamp(3);
 
       @include media("desktop") {
         margin-top: 0.75rem;
